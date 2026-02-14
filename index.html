@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Crystal</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Georgia', serif;
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 8vw;
+    margin-top: 40px;
+}
+
+.heart-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.openBtn {
+    background: white;
+    color: #ff4d6d;
+}
+
+.letter {
+    display: none;
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+    animation: fadeIn 1.5s forwards;
+}
+
+p {
+    font-size: 4.5vw;
+    line-height: 1.6;
+}
+
+.yesBtn {
+    background: white;
+    color: #ff4d6d;
+}
+
+.noBtn {
+    background: #ff4d6d;
+    color: white;
+    position: relative;
+}
+
+.celebration {
+    display: none;
+    font-size: 6vw;
+    margin-top: 20px;
+    animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(100vh); opacity: 1;}
+    100% {transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<h1>Happy Valentine's Day, Crystal ??</h1>
+
+<button class="openBtn" onclick="openLetter()">Open My Heart ??</button>
+
+<div class="letter" id="loveLetter">
+    <p>
+        Crystal,  
+        from the moment you came into my life,  
+        everything became softer and brighter.  
+        Your smile feels like sunshine,  
+        and your presence feels like home. ??  
+        <br><br>
+        I may not be perfect,  
+        but my feelings for you are genuine and true.  
+        <br><br>
+        Will you be my Valentine? ??
+    </p>
+
+    <button class="yesBtn" onclick="celebrate()">Yes ??</button>
+    <button class="noBtn" onclick="moveButton(this)">No ??</button>
+</div>
+
+<div class="celebration" id="celebration">
+    SHE SAID YESSSS ?????  
+    <br><br>
+    With all my heart,  
+    <br>
+    I LOVE YOUUUU!!! Do you want to go on a date??
+</div>
+	<button class="yesBtn" onclick="celebrate()">Yes ??</button>
+    <button class="noBtn" onclick="moveButton(this)">No ??</button>
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("loveLetter").style.display = "block";
+    document.getElementById("bgMusic").play();
+}
+
+function celebrate() {
+    document.getElementById("celebration").style.display = "block";
+}
+
+function moveButton(button) {
+    const maxX = window.innerWidth - 100;
+    const maxY = window.innerHeight - 50;
+    button.style.position = "fixed";
+    button.style.left = Math.random() * maxX + "px";
+    button.style.top = Math.random() * maxY + "px";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "??";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
+
+
+
